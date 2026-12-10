@@ -54,16 +54,10 @@ curl -fsSL https://aus-doh-safety-and-quality.github.io/ExcelControlCharts/unins
 
 ## Using It Without Excel
 
-The same charting panel is also published as a standalone web page, for when Excel isn't available:
+A standalone web version of the same charting panel now lives in its own repository,
+[web-controlcharts](https://github.com/AUS-DOH-Safety-and-Quality/web-controlcharts):
 
-**https://aus-doh-safety-and-quality.github.io/ExcelControlCharts/**
-
-Type into cells, paste from Excel, or drop a CSV to load data — a sample dataset is included. Pick a
-category and numerator column and the chart draws itself, updating live as you edit. Download it as
-SVG or PNG. Everything runs in the browser — no data leaves your machine, and your workbook is saved
-locally between visits.
-
-The page also works offline: save `index.html` and open it directly, no server needed.
+**https://aus-doh-safety-and-quality.github.io/web-controlcharts/**
 
 ## Initialising the Development Environment
 
@@ -91,9 +85,6 @@ bun run start
 ```
 
 This will compile the plugin and start a local server that you can use to test the plugin in Excel. A blank spreadsheet will open with the plugin loaded, but it will also be available in any existing spreadsheets you have open.
-
-The same server also hosts the Excel-free web page at its root (`https://localhost:3100/`), so both
-front ends rebuild together as you edit.
 
 ### From Visual Studio Code
 

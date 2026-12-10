@@ -28,8 +28,7 @@ watchAndRebuild("development");
 
 async function fetch(request: Request): Promise<Response> {
   const pathname = decodeURIComponent(new URL(request.url).pathname);
-  // The static spreadsheet page is the site root; Excel loads /taskpane.html directly.
-  const filePath = path.join(distRoot, pathname === "/" ? "index.html" : pathname);
+  const filePath = path.join(distRoot, pathname);
   const file = Bun.file(filePath);
 
   if (!filePath.startsWith(distRoot) || !(await file.exists())) {
