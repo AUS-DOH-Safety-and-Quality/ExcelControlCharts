@@ -44,7 +44,6 @@ function createSpcPreviewVisual(): spcVisualClass {
     queuePreviewRender();
   }
 }));
-  patchSpcVisualSettingsForTaskpane(visual);
   return visual;
 }
 
@@ -2140,7 +2139,7 @@ async function exportChartDataFromWeb() {
   const chartFamily = getSelectedChartFamily();
   const points =
     chartFamily === "spc"
-      ? (spcVisual.viewModel.plotPoints[0] ?? [])
+      ? (spcVisual.viewModel.plotPoints ?? [])
       : (funnelVisual.viewModel.plotPoints ?? []);
   const tooltip = points[0]?.tooltip ?? [];
   if (tooltip.length === 0 || points.length === 0) {
@@ -2171,7 +2170,7 @@ async function addChartDataToWorkbook() {
   const chartFamily = getSelectedChartFamily();
   const points =
     chartFamily === "spc"
-      ? (spcVisual.viewModel.plotPoints[0] ?? [])
+      ? (spcVisual.viewModel.plotPoints ?? [])
       : (funnelVisual.viewModel.plotPoints ?? []);
   const tooltip = points[0]?.tooltip ?? [];
   if (tooltip.length === 0 || points.length === 0) {

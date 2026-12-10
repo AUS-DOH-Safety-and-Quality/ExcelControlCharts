@@ -24,8 +24,8 @@
   },
   "dependencies": {
     "d3-selection": "^3.0.0",
-    "powerbi-funnels": "github:AUS-DOH-Safety-and-Quality/PowerBI-Funnels#6c1eeae",
-    "powerbi-spc": "github:AUS-DOH-Safety-and-Quality/PowerBI-SPC#1797e68"
+    "powerbi-funnels": "github:AUS-DOH-Safety-and-Quality/PowerBI-Funnels#bd3ac65",
+    "powerbi-spc": "github:AUS-DOH-Safety-and-Quality/PowerBI-SPC#b821ee8"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",

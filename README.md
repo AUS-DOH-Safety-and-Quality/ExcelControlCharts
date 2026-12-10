@@ -58,7 +58,6 @@ The scripts above install the published version, which is deployed from `main`. 
 
 ```bash
 git checkout <branch>
-git submodule update --init --recursive
 bun install
 bun run start
 ```
