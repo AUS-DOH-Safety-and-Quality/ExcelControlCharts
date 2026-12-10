@@ -1,6 +1,10 @@
 # ExcelControlCharts
 An Excel plugin for SPC charts and Funnel plots
 
+> **Note:** This add-in is early in development. It is currently being updated regularly in response to user feedback.
+
+
+
 
 ## Installing the Add-in
 
@@ -48,18 +52,35 @@ irm https://aus-doh-safety-and-quality.github.io/ExcelControlCharts/uninstall.ps
 curl -fsSL https://aus-doh-safety-and-quality.github.io/ExcelControlCharts/uninstall.sh | sh
 ```
 
+## Installing and Uninstalling a Development Version
+
+The scripts above install the published version, which is deployed from `main`. To try a branch or local changes, run the add-in from a clone of the repository instead:
+
+```bash
+git checkout <branch>
+git submodule update --init --recursive
+bun install
+bun run start
+```
+
+`bun run start` registers `manifest.xml` (served from `https://localhost:3100/`) and opens Excel with the add-in loaded. The development server must be running for the add-in to load.
+
+To uninstall the development version, run:
+
+```bash
+bun run stop
+```
+
+This stops debugging and unregisters the development manifest. Restart Excel to finish removing it.
+
+> **Note:** The development and published versions share the same add-in ID, so Excel only keeps one registration at a time. Running `bun run start` replaces a published install, and running the install script replaces a development registration. If the development version is still showing after `bun run stop`, run the [uninstall script](#uninstalling-the-add-in) above, which clears the registration by ID, then restart Excel. To go back to the published version, run the install script again.
+
 ## Using It Without Excel
 
-The same charting panel is also published as a standalone web page, for when Excel isn't available:
+A standalone web version of the same charting panel now lives in its own repository,
+[web-controlcharts](https://github.com/AUS-DOH-Safety-and-Quality/web-controlcharts):
 
-**https://aus-doh-safety-and-quality.github.io/ExcelControlCharts/**
-
-Type into cells, paste from Excel, or drop a CSV to load data — a sample dataset is included. Pick a
-category and numerator column and the chart draws itself, updating live as you edit. Download it as
-SVG or PNG. Everything runs in the browser — no data leaves your machine, and your workbook is saved
-locally between visits.
-
-The page also works offline: save `index.html` and open it directly, no server needed.
+**https://aus-doh-safety-and-quality.github.io/web-controlcharts/**
 
 ## Initialising the Development Environment
 
@@ -89,9 +110,6 @@ bun run start
 ```
 
 This will compile the plugin and start a local server that you can use to test the plugin in Excel. A blank spreadsheet will open with the plugin loaded, but it will also be available in any existing spreadsheets you have open.
-
-The same server also hosts the Excel-free web page at its root (`https://localhost:3100/`), so both
-front ends rebuild together as you edit.
 
 ### From Visual Studio Code
 
