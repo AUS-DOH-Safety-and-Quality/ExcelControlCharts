@@ -52,6 +52,29 @@ irm https://aus-doh-safety-and-quality.github.io/ExcelControlCharts/uninstall.ps
 curl -fsSL https://aus-doh-safety-and-quality.github.io/ExcelControlCharts/uninstall.sh | sh
 ```
 
+## Installing and Uninstalling a Development Version
+
+The scripts above install the published version, which is deployed from `main`. To try a branch or local changes, run the add-in from a clone of the repository instead:
+
+```bash
+git checkout <branch>
+git submodule update --init --recursive
+bun install
+bun run start
+```
+
+`bun run start` registers `manifest.xml` (served from `https://localhost:3100/`) and opens Excel with the add-in loaded. The development server must be running for the add-in to load.
+
+To uninstall the development version, run:
+
+```bash
+bun run stop
+```
+
+This stops debugging and unregisters the development manifest. Restart Excel to finish removing it.
+
+> **Note:** The development and published versions share the same add-in ID, so Excel only keeps one registration at a time. Running `bun run start` replaces a published install, and running the install script replaces a development registration. If the development version is still showing after `bun run stop`, run the [uninstall script](#uninstalling-the-add-in) above, which clears the registration by ID, then restart Excel. To go back to the published version, run the install script again.
+
 ## Using It Without Excel
 
 A standalone web version of the same charting panel now lives in its own repository,
